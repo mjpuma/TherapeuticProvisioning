@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="420" viewBox="0 0 1440 420" role="img" aria-labelledby="title desc">
+<title id="title">TherapeuticProvisioning</title>
+<desc id="desc">An allocation balance holds a sealed RUTF sachet and a grain-marked fortified-blend sack. A rising early-warning signal arches above both, representing nutrition procurement under uncertain demand.</desc>
+<rect width="1440" height="420" rx="24" fill="#F8F6F0"/>
+<g transform="translate(40 35)">
+ <rect width="340" height="350" rx="30" fill="#153E4A"/>
+ <path d="M69 96 C106 61 139 82 171 58 S240 50 273 76" fill="none" stroke="#D7AE65" stroke-width="7" stroke-linecap="round"/>
+ <circle cx="69" cy="96" r="7" fill="#D7AE65"/><circle cx="171" cy="58" r="7" fill="#D7AE65"/><circle cx="273" cy="76" r="7" fill="#D7AE65"/>
+ <path d="M169 131 V281" stroke="#E8E7DE" stroke-width="8" stroke-linecap="round"/>
+ <path d="M80 158 L260 158" stroke="#E8E7DE" stroke-width="8" stroke-linecap="round"/>
+ <circle cx="169" cy="158" r="12" fill="#D7AE65" stroke="#153E4A" stroke-width="3"/>
+ <path d="M93 161 L70 224 M93 161 L116 224 M245 161 L222 224 M245 161 L268 224" stroke="#93B6B7" stroke-width="3.5"/>
+ <path d="M59 224 Q93 248 127 224" fill="none" stroke="#D7AE65" stroke-width="5" stroke-linecap="round"/>
+ <path d="M211 224 Q245 248 279 224" fill="none" stroke="#D7AE65" stroke-width="5" stroke-linecap="round"/>
+ <!-- sealed RUTF sachet -->
+ <rect x="72" y="179" width="42" height="48" rx="5" fill="#F3ECE0"/>
+ <path d="M72 188 H114 M72 219 H114" stroke="#BE755B" stroke-width="6"/>
+ <path d="M84 201 H102 M84 208 H99" stroke="#839B99" stroke-width="3" stroke-linecap="round"/>
+ <!-- fortified blend sack with grain -->
+ <path d="M226 190 Q245 179 264 190 L269 220 Q245 228 221 220 Z" fill="#F3ECE0"/>
+ <path d="M233 186 Q245 177 257 186" fill="none" stroke="#F3ECE0" stroke-width="6" stroke-linecap="round"/>
+ <path d="M245 193 V214 M245 198 L238 194 M245 203 L252 198 M245 208 L239 204 M245 213 L251 208" stroke="#B88948" stroke-width="2.4" stroke-linecap="round"/>
+ <path d="M139 282 H199 M113 301 H225" stroke="#E8E7DE" stroke-width="7" stroke-linecap="round"/>
+ <text x="170" y="330" fill="#AFC9C9" font-family="Arial,Helvetica,sans-serif" font-weight="600" font-size="14" letter-spacing="3" text-anchor="middle">RUTF  ·  CSB+</text>
+</g>
+<g transform="translate(418 0)">
+ <text x="0" y="153" font-size="79" font-weight="600" font-family="Georgia,'Times New Roman',serif" letter-spacing="-2" fill="#183F4B">Therapeutic</text>
+ <text x="0" y="235" font-size="79" font-weight="600" font-family="Georgia,'Times New Roman',serif" letter-spacing="-2" fill="#183F4B">Provisioning</text>
+ <path d="M4 264 H884" stroke="#D3C5B0" stroke-width="2"/>
+ <text x="4" y="315" font-family="Arial,Helvetica,sans-serif" font-size="23" letter-spacing="1" fill="#53656C">Nutrition procurement under crisis uncertainty</text>
+ <text x="4" y="353" font-family="Arial,Helvetica,sans-serif" font-size="17" letter-spacing="2.4" fill="#96764B">STOCHASTIC PLANNING  /  EARLY WARNING  /  RESOURCE ALLOCATION</text>
+</g>
+</svg>
