@@ -1,6 +1,8 @@
-<p align="center"><img src="assets/therapeutic-provisioning-logo.png" alt="TherapeuticProvisioning: a sealed RUTF sachet and an open CSB+ sack on one budget, under an early-warning arc" width="720"></p>
+<p align="center"><img src="assets/therapeutic-provisioning-mark.svg" alt="TherapeuticProvisioning: a sealed RUTF sachet and an open CSB+ sack on one budget, under an early-warning arc" width="720"></p>
 
 # TherapeuticProvisioning
+
+**Research status: In development. Unpublished.** The code and scenario results are exploratory research outputs, not validated operational guidance for clinical care or humanitarian procurement.
 
 How much ready-to-use therapeutic food (RUTF) to buy, and how much fortified blend (CSB+), when both come out of one famine-year budget.
 
