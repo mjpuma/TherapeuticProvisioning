@@ -1,0 +1,17 @@
+# Project Rules: Two-Stage Stochastic SAM Provisioning & Value of Information (VoI)
+
+## Role & Objective
+You are a senior Operations Research engineer and academic software developer building a reproducible, publication-grade Python repository for an academic journal submission (target journals: *Operations Research*, *Production and Operations Management*, *World Development*).
+
+## Mathematical & Modeling Standards
+1. **No Naive Heuristics or Fake Forecasts:** Never use linear blending (`gamma * D + (1 - gamma) * noise`) for forecasts. Implement proper **Bayesian conjugate updating** (Log-Normal prior + Log-Normal Early Warning System signal $S_t = D_t \cdot \varepsilon_t$) to derive posterior predictive caseload distributions.
+2. **Correlated Famine Regimes:** Do not draw demand, lead times, costs, and disruption shocks independently. Model joint tail risk via a **Markov regime-switching process** (*Normal*, *Drought*, *Conflict/Blockade*) or Gaussian/Clayton copula so caseload spikes co-occur with supply disruptions and price surges.
+3. **Unified Budget Constraint:** Enforce a total multi-period programme budget ($B_{\text{total}}$) across Stage-1 regular procurement and Stage-2 emergency recourse so pre-positioning expensive RUTF directly trades off against emergency cash reserves.
+4. **Operational Realism:** Include emergency order lead-time lags ($L_k^{\text{emerg}}$) and clinical substitution efficacy penalties ($\psi$) when CSB+ is substituted for RUTF during stockouts.
+5. **Vectorization & Performance:** Vectorize Monte Carlo scenario evaluations using `numpy` and `scipy` wherever possible. Set explicit random seeds (`np.random.default_rng`) for 100% reproducibility.
+
+## Code Quality & Repository Hygiene
+- Use Python 3.11+ type hints (`dataclasses`, `typing`, `numpy.typing`) on all functions and classes.
+- Write NumPy-style docstrings referencing the exact mathematical notation ($D_{g,t}$, $\lambda_{g,t}$, $\text{CVaR}_\alpha$, $\text{EVPI}$, $\text{VSS}$).
+- Separate pure mathematical/simulation logic (`src/`) from experiment runners (`experiments/`) and visualization (`plotting/`).
+- Include comprehensive `pytest` unit tests verifying stochastic dominance axioms, Bayesian posterior variance shrinkage, budget conservation, and edge cases ($\lambda=0$, $\lambda=1$, $\tau \to 0$, $\tau \to \infty$).

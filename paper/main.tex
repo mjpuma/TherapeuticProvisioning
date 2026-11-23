@@ -1,0 +1,214 @@
+% Overleaf: this file is the article. Compile supplement.tex separately for the
+% Supplementary Information (Menu -> Main document, or a second project).
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\graphicspath{{figures/}}
+\DeclareMathOperator{\CVaR}{CVaR}
+\DeclareMathOperator{\E}{\mathbb{E}}
+\newcommand{\CER}{\mathrm{CER}}
+
+\title{Logistics determine the mix of therapeutic foods under a shared famine budget%
+\thanks{Simulation code, seeds and calibrated inputs accompany this manuscript.}}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Programmes treating severe acute malnutrition buy ready-to-use therapeutic food (RUTF) and a cheaper fortified blend (CSB+) from one annual budget. RUTF needs no household water. Fewer children recover on CSB+ when water or fuel is scarce. We plan a year of purchases for South Sudan, Yemen, Northeast Nigeria, Haiti and the Philippines. Floods, conflict and the lean season move caseload, prices and losses together, and monthly orders use a Bayesian caseload update. The loss counts expenditure and unrecovered children. The preferred RUTF share is zero in South Sudan, three quarters in Yemen, and 6 to 31 percent in the other three countries. Accounting for the distribution of years saves about 4 to 6 dollars per child where delivery often fails, and 0.08 dollars in the Philippines, where a typhoon warning is worth 0.41 dollars per child. Fixing the mix at half RUTF costs 6 dollars per child in South Sudan.
+\end{abstract}
+
+\section*{Introduction}
+
+Agencies treating severe acute malnutrition purchase two foods that clinical protocols only partly substitute. Ready-to-use therapeutic food (RUTF) can be eaten without cooking or clean water, and about 85 percent of children on the severe protocol recover on it. Corn--soya blend plus (CSB+) costs about a third as much at published delivered prices. Preparing it takes water and fuel, and both are often missing in the places where wasting is highest\textsuperscript{1}. One grant pays for the annual pipeline and for the emergency purchase that follows a break in that pipeline. A carton of RUTF ordered in January is a carton of CSB+, or a cash reserve, that the programme no longer has in July.
+
+The ratio of dollars spent to children cured does not settle the purchase. At catalogue prices that ratio is lowest for a programme that buys only CSB+. The ratio ignores children who fail to recover when CSB+ stands in for RUTF, and it ignores years in which the RUTF consignment is late, wet, or stopped at a port. Flood months, blockade months and lean-season months raise need, prices, delays and losses together. A plan written for the average month of the average year is the plan that those years punish.
+
+Early-warning systems are usually judged by whether the forecast was right. Procurement cares about a narrower question. The order has a lead time. A signal is useful only if it arrives in time to change a consignment that has not yet been shipped, and only if the change reduces the loss the programme actually bears. That value is a different number from the value of writing the annual share with the distribution of years in view.
+
+We compute both numbers for five settings that share a donor allocation per child and a common clinical baseline, and that differ in the constraint named in the accompanying specification\textsuperscript{1}: inland airlift in South Sudan, water and fuel in Yemen, local RUTF manufacture in Northeast Nigeria, theft and blocked roads in Haiti, and short typhoon lead times in the Philippines (BARMM). The loss used for planning charges an unrecovered child at a common value, so the optimiser can buy RUTF when that value exceeds the cost of getting RUTF there.
+
+\section*{Results}
+
+\subsection*{Each country settles on a different share}
+
+On a twelve-month horizon and a common risk criterion, the RUTF share that minimises the penalised loss is 0 in South Sudan, 0.75 in Yemen, 0.3125 in Northeast Nigeria, 0.0625 in Haiti and 0.125 in the Philippines (Table~\ref{tab:results}, Fig.~\ref{fig:countries}). The shares are separated by at least one step of the search grid. Nigeria is the only country whose best open-loop rule is the stochastic order rule. The other four countries prefer the point forecast once the share itself has been chosen with the distribution in view.
+
+The objective behind those shares is drawn in Fig.~\ref{fig:objective}. In South Sudan it rises from a pure CSB+ plan. Yemen is flat from a share of about 0.4 out to 0.75 and then rises sharply. The reported optimum sits at the right-hand end of that stretch, and a pure RUTF plan is the expensive tail. Nigeria has an interior minimum. Haiti and the Philippines turn up once a small RUTF buffer is in place. In Nigeria the share that minimises mean loss is close to, and not identical to, the share that minimises the risk-adjusted objective, because the upper tail of the loss is in the criterion.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Optimal open-loop policies.} Health-inclusive loss and the three planning gaps are US dollars per child. Coverage is the fraction of caseload that receives a course. VSS is the loss avoided by abandoning the average-year share. EVPI is the loss avoided by moving from no caseload signal to a perfect one, inside the rolling rule, with the annual share held at the optimum below. Earmarking is the loss from freezing the share at one half. Two hundred scenarios, 17-point grid, seed 20250520. Every row meets the coverage chance constraint, so the coverage penalty is zero at these policies.}
+\label{tab:results}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Country & Share & Mean loss & $\CVaR_{0.90}$ & Coverage & VSS & EVPI & Earmark \\
+\midrule
+South Sudan & 0 & 100.35 & 110.77 & 0.927 & 3.88 & 0.54 & 6.00 \\
+Yemen & 0.750 & 119.25 & 132.74 & 0.608 & 3.88 & 0.04 & 0.49 \\
+Northeast Nigeria & 0.3125 & 86.42 & 96.22 & 0.948 & 6.31 & 3.35 & 0.99 \\
+Haiti & 0.0625 & 104.16 & 114.19 & 0.888 & 6.04 & 0.12 & 2.48 \\
+Philippines & 0.125 & 73.55 & 79.86 & 0.972 & 0.08 & 0.41 & 2.62 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+South Sudan's delivered RUTF course is 68 dollars and the airlift premium is 1.85, with a planning lead of three months and a disruption probability of 0.28. CSB+ efficacy, after the water penalty, is 0.56. That clinical gap is in the loss. It is smaller than the logistics penalty, which is why the minimum is a pure CSB+ purchase and why mixing has no value there (Supplementary Table~1). Yemen faces the opposite arithmetic. Household water and fuel cut CSB+ efficacy to 0.53, 56 percent of caseload is on the severe protocol, and the minimum is a three-quarter RUTF share. Both pure plans are worse: the objective is 126.00 dollars per child at the optimum, 128.91 for pure CSB+ and 150.38 for pure RUTF, so the mix is worth 2.92 dollars per child. Coverage at that mix is 0.61, the lowest of the five. The grant buys fewer courses because it buys the dearer one.
+
+\subsection*{Plans written for the average year buy too much RUTF}
+
+The average-year plan sees seasonal caseload, catalogue prices, mean lead times and no disruption. Its RUTF share is 0.375 in South Sudan, 0.8125 in Yemen, 0.9375 in Northeast Nigeria, 0.75 in Haiti and 0.1875 in the Philippines (Supplementary Fig.~4). Evaluated on the stochastic years, those shares cost 3.88, 3.88, 6.31, 6.04 and 0.08 dollars per child relative to the shares in Table~\ref{tab:results}.
+
+The pattern is the same in the four countries where the gap is material. The average year has a RUTF course that arrives. The stochastic years include floods, a blockade, insurgent access, or theft, and the course does not. Nigeria and Haiti are the large errors: local manufacture makes RUTF look attractive in a quiet year, and diversion makes a 75 percent RUTF plan expensive in Haiti once lead times wander (the standard deviation of the RUTF lead is 1.2 months). The Philippines is the exception inside this comparison. Short leads and disruption probabilities of 0.06 and 0.04 leave little for an annual rewrite to correct.
+
+\subsection*{Where a warning changes the loss}
+
+Holding the annual share at the optimum in Table~\ref{tab:results}, we re-solved the monthly orders as the precision of a caseload signal moved from an uninformed prior to a perfect observation of future demand. The expected value of perfect information is 3.35 dollars per child in Northeast Nigeria, 0.54 in South Sudan, 0.41 in the Philippines, 0.12 in Haiti and 0.04 in Yemen.
+
+Nigeria is the case the lead time allows. RUTF arrives in about 1.2 months from a local supplier, and the seasonal curve has two lean-season peaks (Supplementary Fig.~1). Along the precision path, mean loss and the upper-tail loss fall together (Fig.~\ref{fig:voi}). From no signal to a precision of 40, mean loss falls by about 2.45 dollars per child. The larger part of the saving is fewer emergency premia and fewer missed courses. Holding, spoilage and leftover stock fall as well. The signal is reducing both kinds of inventory error.
+
+Yemen's annual share is already high, and the lead is long relative to a blockade that persists (Supplementary Table~4). A perfect demand signal adds 4 cents per child to the objective. The tail component of that gap does not improve. Haiti's lead-time noise puts the same ceiling on a demand signal: once the annual share is thin enough, knowing next month's caseload does not recover a shipment whose arrival month is itself uncertain. In the Philippines the perfect-information gap (0.41) is larger than the value of rewriting the annual plan (0.08). With leads of 0.8 and 0.5 months, the warning can still change the order. The annual hedge cannot.
+
+\subsection*{A frozen half-and-half purchase}
+
+Donors often split a therapeutic-food grant in half and forbid virement. We charge that rule as the objective at a share of 0.5 minus the objective at the optimised share. The cost is 6.00 dollars per child in South Sudan, 2.62 in the Philippines, 2.48 in Haiti, 0.99 in Nigeria and 0.49 in Yemen (Table~\ref{tab:results}). It is large where the optimum is far from one half, and small in Yemen, where 0.75 lies near a flat stretch of the objective.
+
+Figure~\ref{fig:frontier} is a different comparison, drawn for Haiti. One curve is a static plan whose budget silos are locked in the proportion of the share. The other is a rolling plan on a pooled budget at signal precision 4. Both trade ration coverage against loss as the share moves toward RUTF. The curves cross. Pooling does not dominate earmarking at every share, because a silo sometimes stops an order the rolling rule would have placed. The 2.48 dollar figure in Table~\ref{tab:results} is the cost of being held at one particular share.
+
+\subsection*{Disruption, risk aversion, and the size of the grant}
+
+On a Yemen calibration, the optimal share falls as the probability of an RUTF pipeline break rises (Supplementary Fig.~7). At a break probability of 0.05 the search returns a pure RUTF plan across the risk-aversion grid. At 0.45 the share is between 0.25 and 0.50. Risk aversion does not overturn that gradient. The pure-tail row of the map is the noisiest, which is what a tail average over a few dozen years should look like.
+
+In Nigeria, mean loss on the rolling rule falls with signal precision at every budget scale we tried, from 10 percent below the baseline envelope to twice the baseline (Supplementary Fig.~8). The lowest cell is the baseline envelope at high precision, 83.2 dollars per child, against 84.0 at twice the envelope. The order rule spends a looser grant. Past a point, extra courses add more to expenditure per child than to recoveries.
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\textwidth]{fig5_country_comparison.png}
+  \caption{\textbf{Five settings, three summaries.} Optimal RUTF share, value of the stochastic solution (VSS), and expected value of perfect caseload information (EVPI). Shares span the unit interval. VSS is the penalty for planning the average year. EVPI is large in Northeast Nigeria, where a short local pipeline can still react to the lean season, and larger than VSS in the Philippines.}
+  \label{fig:countries}
+\end{figure}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\textwidth]{fig7_objective_vs_lambda.png}
+  \caption{\textbf{Loss along the RUTF share.} Solid curves are the risk-adjusted objective. Dashed curves are mean loss. The dot is the reported optimum. The dotted vertical line is the share chosen on the average year. South Sudan is increasing, so the optimum is pure CSB+ and the average-year share of 0.375 is a plan the stochastic problem rejects. Yemen is flat and then steep. Nigeria's risk-adjusted minimum and its mean-loss minimum sit close together and are not the same point.}
+  \label{fig:objective}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\textwidth]{fig1_cdf_crossing.png}
+  \caption{\textbf{Crossing loss distributions in Northeast Nigeria.} Empirical distribution functions of health-inclusive loss for pure RUTF, pure CSB+, and the optimal mix, on 500 famine paths. The curves cross, so neither pure plan first-order dominates the other. The mix lies to the left through most of the distribution.}
+  \label{fig:cdf}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig3_voi_curve.png}
+  \caption{\textbf{What precision buys in Northeast Nigeria.} Rolling orders anchored at the optimal annual share. Left: decline in mean loss and in $\CVaR_{0.90}$ relative to no signal. Right: the same comparison for leftover stock and for emergency premia plus missed courses, both per child. Both accounts fall as the signal sharpens. Missed courses and premia are the larger saving.}
+  \label{fig:voi}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.84\textwidth]{fig4_earmarking_frontier.png}
+  \caption{\textbf{Haiti, one grant, two contracting rules.} Static earmarked: the grant is split in the proportion of the share and monthly orders cannot anticipate the year. Rolling pooled: monthly orders use a signal of precision 4 and any unspent money can buy either food. Coverage falls and the clinical loss moves as the share shifts toward RUTF. The curves cross.}
+  \label{fig:frontier}
+\end{figure}
+
+\section*{Discussion}
+
+The five shares follow the constraint that binds. South Sudan pays 68 dollars and an airlift multiplier of 1.85 for an RUTF course that the rains often interrupt, so the programme stocks CSB+ and keeps the flexibility of the grant. Yemen's households cannot reliably prepare CSB+, and the programme accepts a ration-coverage rate of 0.61 in order to keep RUTF at three quarters of the mix. Nigeria can source RUTF nearby. The annual mix is an interior hedge, and the early warning is worth more there than in any other setting we ran, because an order placed after the signal still arrives before the lean-season peak. Haiti loses cargo to theft and to a lead time with a standard deviation of more than a month, so the annual share stays thin and a demand signal has little left to do. Philippine ports are fast and the shocks are short. Redrawing the annual share in light of the distribution saves 8 cents per child. A warning that can still change the shipment saves 41 cents.
+
+Two planning habits come out of the same arithmetic. Writing the year from its average over-orders RUTF in every setting except the Philippines, and the over-order is worth 4 to 6 dollars per child in South Sudan, Yemen, Nigeria and Haiti. Freezing the grant at half RUTF is the expensive habit where the optimum is a corner or a small buffer: 6.00, 2.48 and 2.62 dollars per child in South Sudan, Haiti and the Philippines. In Yemen the same freeze costs 49 cents, because the objective barely moves between a half and three quarters.
+
+The weight on an unrecovered child is 130 dollars. At that weight the efficacy gap can carry RUTF where delivery is ordinary, and South Sudan's freight bill still wins. A different weight would move the shares. The optima reported here, and the tests shipped with the code, are for this weight. The chance constraint is a ration constraint, a coverage of at least 0.50 with probability at least 0.75. Yemen meets it and still has the thinnest coverage in the study, because coverage and clinical composition pull against each other inside one grant.
+
+The value of information is the value of a caseload signal inside the rolling rule we simulate, with the annual share held fixed. The value of the stochastic solution is the gap between two annual plans. They answer different decisions, and the Philippine comparison is a comparison of those two decisions. Neither number is the value of information over every policy a planner could write down. The rolling rule orders a quantile and then tilts the share by a small step. A better adapted policy could be worth more. The search over annual shares is exact on a grid with a mesh of one sixteenth, and it is silent between grid points.
+
+Several operating parameters were set so that the constraint described in the specification actually binds, and were not taken from one survey. Haiti's disruption probabilities, 0.34 for RUTF and 0.24 for CSB+, are in that group. Haitian spoilage, lead-time dispersion and the water penalty are the specification values. A pipeline break destroys 45 percent of that month's regular arrival. A near-total loss removed every RUTF optimum, because the pre-positioned course did not arrive often enough to justify its price. The same dollars per child go to each country, so the differences in Table~\ref{tab:results} are differences of season, price, lead time and loss, not of donor scale. Two hundred scenarios are enough to rank these five policies. They are a sample-average approximation, and a thin upper tail, Yemen's in particular, will move if the sample is redrawn.
+
+\section*{Methods}
+
+\subsection*{Loss, budget and coverage}
+
+Commodities are RUTF and CSB+. A share \(\sigma\) of caseload is on the severe protocol. On-hand RUTF is issued to that group first. CSB+ issued to a child on the severe protocol recovers children with probability \(\psi\rho_{\mathrm{C}}\), where \(\psi=0.85\) and \(\rho_{\mathrm{C}}\) is CSB+ efficacy after the country's water penalty and a further deduction in drought and conflict. RUTF efficacy is \(\rho_{\mathrm{R}}=0.85\). Children off the severe protocol recover with probability \(\rho_{\mathrm{C}}\) on CSB+ and \(\rho_{\mathrm{R}}\) if they receive leftover RUTF. The issuance identity, spoilage and the emergency fill rates are given in the Supplementary Methods.
+
+Let \(C^{\mathrm{op}}\) be regular procurement plus emergency invoices plus holding, and let \(D\) be realised caseload over the year. With \(\chi=130\) dollars per expected recovery,
+\begin{equation}
+  \CER
+  =
+  \frac{C^{\mathrm{op}}}{D}
+  +
+  \chi\left(1-\frac{\mathrm{Cures}}{D}\right).
+  \label{eq:cer}
+\end{equation}
+Coverage \(\Gamma\) is children who receive a course, divided by \(D\). It is a ration rate. Cures enter the loss and do not enter \(\Gamma\).
+
+Pooled procurement and emergency purchase share one grant,
+\begin{equation}
+  \sum_{t,k} c_{k,t} x_{k,t}
+  +
+  \sum_{t,k} e_k c_{k,t} y_{k,t}
+  \le B.
+  \label{eq:budget}
+\end{equation}
+An earmarked grant replaces \(B\) with two silos. Every country receives the same dollars per child-month: 1.35 times the global half-and-half catalogue cost of 36.75 dollars, times twelve, times mean monthly caseload. Local prices then determine how many courses that grant buys. The planner withholds a cash reserve that grows with risk aversion, so that emergency orders remain feasible. Unpaid courses are not loaded into the pipeline.
+
+The open-loop problem is
+\begin{equation}
+  \min\ (1-\beta)\,\E[\CER]+\beta\,\CVaR_{\alpha}[\CER]
+  \quad\text{subject to}\quad
+  \Pr(\Gamma\ge\kappa)\ge 1-\epsilon,
+  \label{eq:objective}
+\end{equation}
+with \(\beta=0.5\), \(\alpha=0.90\), \(\kappa=0.50\) and \(\epsilon=0.25\). On a sample, \(\CVaR_{0.90}\) is the mean of the losses at or above the empirical 0.90 quantile. A shortfall of the chance constraint is charged at 150 dollars per unit of probability. At every optimum in Table~\ref{tab:results} the shortfall is zero.
+
+\subsection*{Famine paths and the signal}
+
+A three-state Markov chain, with states normal, drought and conflict or blockade, drives caseload, both prices, both lead times and both disruption probabilities. Drought is the climate state: floods, the Sahelian lean season, hurricanes or typhoons, according to the country. The chain starts in its stationary distribution. Conditional draws are log-normal. A shared Gaussian shock enters caseload with weight 0.35 and prices with weight 0.25, with marginal variances held at their catalogue values, so the joint tail is a regime event. Transition matrices, seasonal curves and one sample path are in the Supplementary Information. A disruption hits with probability capped at 0.90 and then removes 45 percent of that month's regular arrival. Emergency arrivals are exempt.
+
+The prior on caseload is log-normal, matched to the seasonal mean in the normal regime and to the country's coefficient of variation. A signal of precision \(\tau\ge 0\) satisfies \(\ln S=\ln D+\varepsilon\) with \(\varepsilon\sim\mathcal{N}(0,1/\tau)\). For finite positive \(\tau\) the posterior variance of \(\ln D\) is \((\sigma_0^{-2}+\tau)^{-1}\), and the posterior mean is the precision-weighted average of the prior mean and \(\ln S\). Precision 0 leaves the prior unchanged. Infinite precision puts a point mass on the signal. Posterior variance is strictly decreasing in \(\tau\) (Supplementary Fig.~3). Orders use a quantile of the posterior predictive distribution of caseload at the month the shipment is due, not a blend of scenario forecasts.
+
+\subsection*{Policies and estimation}
+
+The open-loop class is a share on a 17-point grid, including 0, 1/2 and 1, crossed with two order rules. The point rule targets seasonal mean demand. The stochastic rule targets a prior predictive quantile that rises with risk aversion, inflated for expected disruption and spoilage. Both rules scale the resulting pipeline so that a cash reserve remains. The share and the rule are chosen before the year is drawn. Emergency purchase is the only recourse. CSB+ bought in emergency arrives in the same month. RUTF airlift arrives one month later, so it restocks the pipeline and does not feed the cohort that was missed.
+
+The average-year share minimises the point-rule loss on a single path with seasonal demand, mean prices, mean leads and no disruption. The value of the stochastic solution is the objective of that share on the stochastic panel, minus the objective of the minimiser. Portfolio diversification, reported in Supplementary Table~1, is the better pure-share objective minus the minimiser.
+
+The rolling rule rebuilds quantities each month. The signal refers to demand at the destination month of the order. Opening stock, which was bought before any signal in the horizon, uses the prior. A lead-time safety factor stays in the order as precision rises. Only the demand quantile shrinks. The share tilts by a few percentage points when the posterior mean departs from the seasonal prior: toward RUTF where the water penalty is at least 0.10, and toward CSB+ otherwise. Pseudocode, the quantile formula and the tilt are in the Supplementary Methods.
+
+Each country study draws 200 paths from seed 20250520 and evaluates every share and both rules on those paths. Information metrics reuse one standard-normal array across precisions, so the precision curve is not a comparison of different Monte Carlo errors. The Yemen disruption map uses 160 paths per cell and a 9-point share grid. The Nigeria budget surface uses 160 paths. The loss distributions in Fig.~\ref{fig:cdf} use 500 paths and the share already chosen on the 200-path study. Dominance statements use the empirical order statistics of those samples, applied to minus the loss so that a smaller loss is the preferred outcome.
+
+\subsection*{Calibration}
+
+Shared clinical defaults follow the specification\textsuperscript{1}: RUTF efficacy 0.85, CSB+ baseline efficacy 0.68 before the water penalty, substitution factor 0.85, holding costs 1.50 and 0.85 dollars per course-month, and baseline spoilage 1.5 and 3.5 percent per month where a country does not override them. Catalogue delivered costs are 55 dollars (s.d.\ 6) for RUTF and 18.50 dollars (s.d.\ 3) for CSB+ where a country does not override them. Country prices, leads, disruption probabilities, spoilage, water penalties and seasonal shapes are listed in Supplementary Tables~2 and 3. Two Haitian disruption probabilities were set in calibration, as noted in the Discussion. Other Haitian logistics parameters are the specification values.
+
+\section*{Data availability}
+
+Scenario panels are produced by the code from the seeds given in the Methods. The country table and the sensitivity grids are written to \path{results/} by the experiment scripts.
+
+\section*{Code availability}
+
+The model, tests and figure scripts are in the repository that accompanies this manuscript (\path{sam-provisioning-voi}). The country study is \path{python -m experiments.run_country_use_cases}. Figures in the article and the supplement are written by \path{python -m plotting.generate_figures} and \path{python -m plotting.generate_report_figures}.
+
+\begin{thebibliography}{9}
+\bibitem{spec}
+Watkins, K. \& Mock, N.
+Technical specification: stochastic SAM provisioning and the value of information.
+May 2025.
+Calibration source supplied with this study.
+\end{thebibliography}
+
+\end{document}

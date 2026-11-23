@@ -1,0 +1,412 @@
+% Supplementary Information. Compile on its own (Overleaf: set this file as the
+% main document). Figure and table numbers are independent of main.tex.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+\graphicspath{{figures/}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Supplementary Information}
+\fancyhead[R]{\small Therapeutic-food procurement}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\DeclareMathOperator{\CVaR}{CVaR}
+\DeclareMathOperator{\E}{\mathbb{E}}
+\newcommand{\CER}{\mathrm{CER}}
+
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thealgorithm}{S\arabic{algorithm}}
+
+\title{Supplementary Information\\[0.4em]
+\large Logistics determine the mix of therapeutic foods under a shared famine budget}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+This file contains the inventory accounting, the order rules, the estimation algorithms, the calibration, and the figures that support the main text without being required to follow the argument.
+
+\section*{Supplementary Methods}
+
+\subsection*{Issuance and recovery}
+
+Index commodities by \(k\in\{\mathrm{R},\mathrm{C}\}\). Month-\(t\) caseload is \(D_t\). A share \(\sigma\in(0,1]\) is on the severe protocol. Need in the two clinical groups is \(\sigma D_t\) and \((1-\sigma)D_t\).
+
+On-hand RUTF fills severe-protocol need first. Any remainder may be issued off protocol. Remaining severe-protocol need may be met with CSB+. Remaining off-protocol need is met with CSB+. Write \(n^{\mathrm{S}}_{\mathrm{R}}\), \(n^{\mathrm{O}}_{\mathrm{R}}\), \(n^{\mathrm{S}}_{\mathrm{C}}\) and \(n^{\mathrm{O}}_{\mathrm{C}}\) for the four issued quantities. Recovery probabilities are
+\begin{equation}
+  \rho_{\mathrm{R}}=0.85,
+  \qquad
+  \rho_{\mathrm{C}}=0.68-\text{water penalty},
+  \qquad
+  \rho_{\mathrm{C},t}=\mathrm{clip}(\rho_{\mathrm{C}}-\eta_{s_t},\,0.05,\,0.95),
+\end{equation}
+where \(\eta_{s_t}\) is the regime stress on CSB+ efficacy and \(s_t\) is the latent state. Expected cures are
+\begin{equation}
+  \mathrm{Cures}_t
+  =
+  (n^{\mathrm{S}}_{\mathrm{R}}+n^{\mathrm{O}}_{\mathrm{R}})\,\rho_{\mathrm{R}}
+  + n^{\mathrm{S}}_{\mathrm{C}}\,\psi\,\rho_{\mathrm{C},t}
+  + n^{\mathrm{O}}_{\mathrm{C}}\,\rho_{\mathrm{C},t},
+\end{equation}
+with substitution factor \(\psi=0.85\). Ration coverage uses the sum of the four issued quantities in the numerator and annual caseload in the denominator. Children who receive nothing are uncovered. Children who receive CSB+ in place of RUTF are covered, and they recover at the substituted rate.
+
+\subsection*{Pipeline}
+
+Regular orders and emergency orders travel on separate pipelines of at most eight slots. At the start of the month the due slot is released and every later slot moves one month closer. An order with realised lead \(L\ge 1\) is written into the slot that will be released \(L\) months later. A realised lead of 0 is added to inventory in the current month.
+
+Only regular arrivals face the disruption shock. If \(\xi_{k,t}\in\{0,0.45\}\) is the loss fraction and \(A^{\mathrm{reg}}\), \(A^{\mathrm{em}}\) are the two releases,
+\begin{equation}
+  I_{k,t}^{\mathrm{in}}
+  =
+  (1-\xi_{k,t})\,A^{\mathrm{reg}}_{k,t}
+  + A^{\mathrm{em}}_{k,t}
+  + I_{k,t-1}^{\mathrm{end}}.
+\end{equation}
+After issuance, unmet need is the emergency target, scaled by a fill rate that depends on the regime: \((0.97, 0.68, 0.42)\) for CSB+ and \((0.93, 0.80, 0.72)\) for RUTF in the normal, drought and conflict states. CSB+ emergency lead time is 0 months, so a purchase can feed the current cohort, at premium \(e_{\mathrm{C}}\). RUTF emergency lead time is 1 month in every country, at premium \(e_{\mathrm{R}}\). An airlift bought against today's gap arrives next month.
+
+End-of-month inventory and holding cost are
+\begin{equation}
+  I_{k,t}^{\mathrm{end}}=(1-\delta_k)\,\tilde I_{k,t},
+  \qquad
+  h_k I_{k,t}^{\mathrm{end}},
+\end{equation}
+with baseline holding costs \((h_{\mathrm{R}}, h_{\mathrm{C}})=(1.50, 0.85)\) dollars per course-month. Terminal stock is valued at the last month's delivered price and enters the overstock diagnostic. It is not subtracted from the planning loss. The courses were paid for during the year.
+
+Operational cost in the main-text loss is regular spend plus emergency invoices plus holding. The overstock diagnostic is holding, spoiled value and terminal stock, divided by annual caseload. The understock diagnostic is the emergency premium plus unmet courses valued at the catalogue RUTF price, again per child. Neither diagnostic is added on top of \(\CER\).
+
+\subsection*{Budgets and reserves}
+
+The pooled constraint is equation (2) of the main text. In the earmarked mode the grant is split into silos \(\lambda^{e} B\) and \((1-\lambda^{e})B\), and an order that the silo cannot pay is cut. Opening in-transit stock for the first \(L_k\) months is paid at catalogue cost from the same accounts and scaled to the quantity actually purchased.
+
+The open-loop point rule withholds 5 percent of \(B\) from stage-1 orders. The stochastic rule and the rolling rule withhold
+\begin{equation}
+  0.08+0.10\beta
+\end{equation}
+at the start of the horizon. During the rolling horizon the reserve that must remain after this month's order shrinks in proportion to the months still ahead.
+
+\subsection*{Open-loop orders}
+
+Let \(\bar D_t\) be seasonal mean caseload and let \(\lambda\) be the RUTF share. The point rule targets \(\bar D_t\). The stochastic rule targets the quantile of a log-normal with that mean and the country's coefficient of variation, at the service level
+\begin{equation}
+  q(\beta)=\mathrm{clip}(0.50+0.40\beta,\,0.50,\,0.95),
+\end{equation}
+and divides by \(1-\min(0.60,\pi_k\cdot 0.55)\) to gross up for expected disruption. Both rules then multiply by \(1+\delta_k\) and by the commodity's share, \(\lambda\) or \(1-\lambda\).
+
+The planning lead \(L_k\) is the mean lead rounded to an integer. The opening pipeline holds the targets for months \(0,\ldots,L_k-1\). An order placed at date \(t\) targets month \(t+L_k\) when that month lies inside the horizon. Opening stock and new orders are scaled by one factor so their catalogue cost respects the reserve.
+
+Realised prices, realised leads and realised disruptions govern the simulation. The order schedule does not depend on the path.
+
+\subsection*{Rolling orders}
+
+For a destination month still inside the horizon, the unsplit target is
+\begin{equation}
+  q_{k,t}
+  =
+  F^{-1}_{D\mid S}\bigl(q(\beta)\bigr)
+  \cdot
+  \frac{1+\delta_k}{\max\bigl(0.50,\,1-\min(0.50,\pi_k\cdot 0.45)\bigr)}
+  \cdot
+  \bigl(1+0.20\,\mathrm{CV}(L_k)\bigr).
+  \label{eq:qty}
+\end{equation}
+\(F_{D\mid S}\) is the posterior predictive distribution defined below. The lead-time factor does not depend on precision. Inbound stock already scheduled for the destination month is netted off. A same-month contract is net of inventory on hand.
+
+The share in force at date \(t\) is
+\begin{equation}
+  \lambda_t
+  =
+  \mathrm{clip}\Bigl(
+    \lambda
+    + 0.06\,\mathrm{surge}_t\cdot d
+    + 0.08\bigl(\lambda - \text{RUTF share of the inventory position}\bigr),
+    \,0,\,1
+  \Bigr).
+\end{equation}
+The surge is the posterior predictive mean divided by the seasonal prior, minus one, and clipped to \([-0.45, 0.70]\). The direction \(d\) equals \(+1\) when the water penalty is at least 0.10 and equals \(-1\) otherwise. The step is small, so that most of the value of a signal comes from the quantity in equation~\eqref{eq:qty}.
+
+\subsection*{Prior, signal, and a strictly smaller posterior variance}
+
+Match a positive mean \(m\) and coefficient of variation \(v\) to a log-normal by
+\begin{equation}
+  \sigma_0^2=\ln(1+v^2),
+  \qquad
+  \mu_0=\ln m-\tfrac12\sigma_0^2,
+\end{equation}
+which gives \(\E[D]=m\). The planner's \(m\) is the seasonal caseload in the normal regime, before the realised regime multiplier. The signal model is
+\begin{equation}
+  \ln S=\ln D+\varepsilon,
+  \qquad
+  \varepsilon\sim\mathcal{N}(0,1/\tau),
+  \qquad
+  \tau\in[0,\infty).
+\end{equation}
+For \(0<\tau<\infty\),
+\begin{equation}
+  \sigma_n^2(\tau)=(\sigma_0^{-2}+\tau)^{-1},
+  \qquad
+  \mu_n=\sigma_n^2(\sigma_0^{-2}\mu_0+\tau\ln S).
+\end{equation}
+At \(\tau=0\) the posterior is the prior. At \(\tau=\infty\), \(\sigma_n^2=0\) and \(\mu_n=\ln S\). On the finite branch,
+\begin{equation}
+  \frac{\partial\sigma_n^2}{\partial\tau}=-(\sigma_0^{-2}+\tau)^{-2}<0.
+\end{equation}
+The predictive mean of \(D\) is \(\exp(\mu_n+\sigma_n^2/2)\). Quantiles use the log-normal distribution with log-mean \(\mu_n\) and log-standard deviation \(\sigma_n\). Signals that inform an order placed at \(t\) are signals about demand at \(t+L_k\). The opening pipeline is built from the prior, because those shipments were ordered before the horizon's signals existed. Comparisons across \(\tau\) reuse one standard-normal draw, so \(\ln S=\ln D+Z/\sqrt{\tau}\).
+
+\subsection*{Tail criterion and dominance}
+
+On a sample \(z_1,\ldots,z_N\), with \(\hat q_{\alpha}\) the empirical \(\alpha\)-quantile,
+\begin{equation}
+  \widehat{\CVaR}_{\alpha}
+  =
+  \frac{1}{|\{i:z_i\ge\hat q_{\alpha}\}|}
+  \sum_{i:\,z_i\ge\hat q_{\alpha}} z_i.
+\end{equation}
+The penalised objective is
+\begin{equation}
+  J
+  =
+  (1-\beta)\,\overline{\CER}
+  +\beta\,\widehat{\CVaR}_{\alpha}
+  +150\cdot\max\bigl(0,\ (1-\epsilon)-\widehat\Pr(\Gamma\ge\kappa)\bigr).
+\end{equation}
+For equal sample sizes and ascending order statistics, a sample \(X\) first-order dominates \(Y\) in the higher-is-better order when \(x_{(i)}\ge y_{(i)}\) for every \(i\), and second-order dominates \(Y\) when every prefix sum satisfies the same inequality. Cost comparisons apply the tests to \(-\CER\).
+
+\subsection*{Metrics}
+
+Let \(J(\lambda)\) be the better of the two open-loop rules, and let \(\lambda^{\star}\) minimise it on the grid. Let \(\lambda^{\mathrm{EV}}\) minimise the point-rule objective on the single average-year path. Then
+\begin{align}
+  \mathrm{VSS}
+  &= J(\lambda^{\mathrm{EV}},\text{point})-J(\lambda^{\star}),\\
+  \mathrm{Diversification}
+  &= \min\{J(0),J(1)\}-J(\lambda^{\star}),\\
+  \mathrm{EVPI}
+  &= J^{\mathrm{roll}}(\tau=0)-J^{\mathrm{roll}}(\tau=\infty),\\
+  \text{Earmarking}
+  &= J(1/2)-J(\lambda^{\star}).
+\end{align}
+The rolling objectives hold the anchor share at \(\lambda^{\star}\). Because \(1/2\) is a grid point of the 17-point grid, the earmarking gap is nonnegative for the minimiser. It is the loss from a frozen half-share. Figure~5 of the main text is a separate object: siloed static plans against a rolling pooled plan.
+
+\subsection*{Algorithms}
+
+\begin{algorithm}[htbp]
+\caption{Open-loop sample-average search}
+\label{alg:static}
+\begin{algorithmic}[1]
+\Require Country configuration, scenario count \(N\), grid \(\{\lambda_g\}\), seed
+\State Draw \(N\) paths from the Markov regime and the log-normal margins
+\For{each share \(\lambda_g\)}
+  \For{each rule in \(\{\)point, stochastic\(\}\)}
+    \State Build the pipeline from the rule and scale it to the reserve
+    \State Simulate issuance, emergency purchase, spoilage and the loss on all \(N\) paths
+    \State Record the penalised objective
+  \EndFor
+\EndFor
+\State \Return the minimising share and rule, and the objective at every share
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[htbp]
+\caption{Rolling-horizon evaluation at precision \(\tau\)}
+\label{alg:rolling}
+\begin{algorithmic}[1]
+\Require Paths, anchor share \(\lambda\), precision \(\tau\), common standard normals \(Z\)
+\State Install the opening pipeline from the prior point forecast and charge it to the grant
+\For{month \(t=1,\ldots,T\)}
+  \State Release due receipts and apply disruption to regular receipts only
+  \For{each commodity whose destination month \(t+L_k\) is still inside the year}
+    \State Form the signal of that future caseload from \(Z\), or the prior if \(\tau=0\), or the truth if \(\tau=\infty\)
+    \State Set the unsplit target from equation~\eqref{eq:qty}
+  \EndFor
+  \State Update the share, net off inbound stock, and charge the grant or the silos
+  \State Issue, buy same-month CSB+, and schedule RUTF airlift at a lag of one month
+  \State Spoil, charge holding, and accumulate cures, coverage and cost
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+The average-year share is Algorithm~\ref{alg:static} restricted to the point rule and to one deterministic path. The value of the stochastic solution re-simulates that share on the original panel. Perfect-information value runs Algorithm~\ref{alg:rolling} at \(\tau=0\) and at \(\tau=\infty\) on the same paths and the same \(Z\).
+
+The search enumerates a finite class. It does not solve an unrestricted dynamic programme, and it does not mix scenario decisions into one forecast. Integer leads, the substitution kink, the airlift lag and the tail average sit inside the simulation.
+
+\section*{Supplementary Tables}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Average-year shares, corner objectives, and the half-share freeze.} Objectives are the penalised loss, US dollars per child. Diversification is \(\min\{J(0),J(1)\}-J(\lambda^{\star})\). The last column is the half-share gap measured on mean loss rather than on the risk-adjusted objective. Same design as Table~1 of the main text.}
+\label{tab:corners}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Country & Avg.-year share & \(J(\lambda^{\star})\) & \(J(0)\) & \(J(1)\) & Diversif. & Half share \\
+\midrule
+South Sudan & 0.375 & 105.56 & 105.56 & 117.88 & 0.00 & 4.64 \\
+Yemen & 0.8125 & 126.00 & 128.91 & 150.38 & 2.92 & 0.51 \\
+Northeast Nigeria & 0.9375 & 91.32 & 92.56 & 97.76 & 1.24 & 0.08 \\
+Haiti & 0.750 & 109.17 & 109.21 & 117.02 & 0.04 & 1.38 \\
+Philippines & 0.1875 & 76.71 & 77.04 & 85.69 & 0.33 & 2.29 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Nigeria's half-share gap is 0.99 dollars on the risk-adjusted objective (main text, Table~1) and 0.08 dollars on mean loss. In that country the penalty sits in the tail. South Sudan's diversification is zero because the optimum is the pure CSB+ corner. Haiti's diversification is 0.04 dollars: the reported share is one grid step away from that corner, and the objective is almost flat over that step.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Shared defaults.} A country table overrides a row where the specification, or the calibration note in the Discussion, says so.}
+\label{tab:shared}
+\begin{tabular}{lp{3.15in}}
+\toprule
+Object & Value \\
+\midrule
+RUTF efficacy & 0.85 \\
+CSB+ efficacy before the water penalty & 0.68 \\
+Substitution factor & 0.85 \\
+Holding cost & 1.50 (RUTF), 0.85 (CSB+) dollars per course-month \\
+Baseline monthly spoilage & 0.015 (RUTF), 0.035 (CSB+) \\
+Baseline mean leads & 2.0 (RUTF), 1.0 (CSB+) months \\
+Baseline lead s.d. & 0.8 (RUTF), 0.4 (CSB+) months \\
+Emergency leads & 1 month (RUTF), 0 (CSB+) \\
+Baseline emergency premia & 1.45 (RUTF), 1.25 (CSB+) \\
+Catalogue cost & 55 dollars, s.d.\ 6 (RUTF); 18.50 dollars, s.d.\ 3 (CSB+) \\
+Risk criterion & \(\beta=0.50\), \(\alpha=0.90\), \(\kappa=0.50\), \(\epsilon=0.25\) \\
+Recovery weight & 130 dollars \\
+Grant scale & 1.35 times 36.75 dollars per child-month \\
+Disruption loss given an event & 45 percent of the regular arrival \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Country parameters.} Costs are dollars per delivered course. Leads are months. The column headed \(\sigma\) is the severe-protocol share of caseload. Mean caseload is the average of the seasonal curve. Philippine typhoon months enter the seasonal shape with weight 2.2 against a quiet-month weight of 1, and the curve is then scaled to the mean. Resulting grants, in dollars, are 476{,}280 (South Sudan), 595{,}350 (Yemen), 714{,}420 (Northeast Nigeria), 386{,}978 (Haiti) and 267{,}908 (Philippines).}
+\label{tab:country}
+\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \(c_{\mathrm{R}}\) & \(e_{\mathrm{R}}\) & \(\E L_{\mathrm{R}}\) & \(\pi_{\mathrm{R}}\) & \(\pi_{\mathrm{C}}\) & Water & CV & \(\sigma\) \\
+\midrule
+South Sudan & 68 & 1.85 & 3.0 & 0.28 & 0.18 & 0.12 & 0.28 & 0.40 \\
+Yemen & 55 & 1.70 & 2.6 & 0.35 & 0.22 & 0.15 & 0.40 & 0.56 \\
+Northeast Nigeria & 49 & 1.30 & 1.2 & 0.14 & 0.10 & 0.07 & 0.32 & 0.46 \\
+Haiti & 58 & 1.60 & 2.0 & 0.34 & 0.24 & 0.14 & 0.36 & 0.36 \\
+Philippines & 55 & 1.25 & 0.8 & 0.06 & 0.04 & 0.04 & 0.45 & 0.24 \\
+\bottomrule
+\end{tabular}
+
+\medskip
+
+\begin{tabular}{lrrrr}
+\toprule
+ & \(\delta_{\mathrm{R}}\) & \(\delta_{\mathrm{C}}\) & s.d.\ of \(L_{\mathrm{R}}\) & Mean caseload \\
+\midrule
+South Sudan & 0.020 & 0.060 & 1.0 & 800 \\
+Yemen & 0.015 & 0.045 & 1.1 & 1000 \\
+Northeast Nigeria & 0.015 & 0.030 & 0.45 & 1200 \\
+Haiti & 0.040 & 0.050 & 1.2 & 650 \\
+Philippines & 0.010 & 0.020 & 0.30 & 450 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+CSB+ efficacy after the water penalty, and before regime stress, is 0.56, 0.53, 0.61, 0.54 and 0.64 in the order of Table~\ref{tab:country}. CSB+ mean leads are 1.8, 1.6, 0.8, 1.2 and 0.5 months. CSB+ emergency premia are 1.35, 1.40, 1.18, 1.32 and 1.12. Lead-time standard deviations for CSB+ are 0.7, 0.7, 0.30, 0.8 and 0.20. RUTF cost standard deviations are 8, 7, 5, 7 and 4.5 dollars.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{One-month transition matrices.} Rows and columns are ordered normal, drought, conflict or blockade. Drought is floods in South Sudan, the lean season in Northeast Nigeria, hurricanes in Haiti and typhoons in the Philippines. Each row sums to one. The chain is started from its stationary distribution.}
+\label{tab:transitions}
+\small
+\begin{tabular}{ll}
+\toprule
+Country & Transition matrix \\
+\midrule
+South Sudan &
+\(\begin{pmatrix} 0.78 & 0.16 & 0.06 \\ 0.22 & 0.68 & 0.10 \\ 0.30 & 0.25 & 0.45 \end{pmatrix}\) \\[1.7em]
+Yemen &
+\(\begin{pmatrix} 0.70 & 0.08 & 0.22 \\ 0.18 & 0.52 & 0.30 \\ 0.08 & 0.07 & 0.85 \end{pmatrix}\) \\[1.7em]
+Northeast Nigeria &
+\(\begin{pmatrix} 0.75 & 0.18 & 0.07 \\ 0.28 & 0.60 & 0.12 \\ 0.22 & 0.18 & 0.60 \end{pmatrix}\) \\[1.7em]
+Haiti &
+\(\begin{pmatrix} 0.62 & 0.22 & 0.16 \\ 0.35 & 0.45 & 0.20 \\ 0.30 & 0.22 & 0.48 \end{pmatrix}\) \\[1.7em]
+Philippines &
+\(\begin{pmatrix} 0.84 & 0.12 & 0.04 \\ 0.55 & 0.40 & 0.05 \\ 0.40 & 0.20 & 0.40 \end{pmatrix}\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Yemen remains in blockade with probability 0.85. A Philippine typhoon month returns to the normal state with probability 0.55. Nigeria's lean-season state persists with probability 0.60. A persistent blockade has to be hedged in the annual share. A short climate spike can still be met with a signal if the lead is shorter than the spike.
+
+Demand multipliers, ordered normal, drought, conflict, are 0.90, 1.55, 1.30 in South Sudan; 0.95, 1.25, 1.35 in Yemen; 0.85, 1.70, 1.30 in Northeast Nigeria; 0.90, 1.65, 1.45 in Haiti; and 0.95, 1.35, 1.20 in the Philippines. Cost, lead and disruption multipliers are the country-specific values in the code. Efficacy stress on CSB+, in the same state order, is 0, 0.10, 0.16 in South Sudan; 0.02, 0.12, 0.24 in Yemen; 0, 0.07, 0.12 in Nigeria; 0, 0.12, 0.18 in Haiti; and 0, 0.03, 0.06 in the Philippines.
+
+\section*{Supplementary Figures}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig6_seasonal_caseload.png}
+  \caption{\textbf{Seasonal mean caseload.} Each curve is scaled to the country mean in Table~\ref{tab:country}. Northeast Nigeria is bimodal. South Sudan rises through the flood months. Haiti peaks in the hurricane months. The Philippines spikes in three typhoon months. Yemen is high and comparatively flat.}
+  \label{fig:seasonal}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig13_correlated_trajectory.png}
+  \caption{\textbf{One Yemen path.} Shading is the latent state. Caseload, both delivered costs and both disruption indicators are drawn conditionally on that state, with a shock shared by caseload and prices. A disruption, when it occurs, removes 45 percent of the regular arrival. Yemen's blockade state is persistent, so a typical year spends most of its months there. The path was chosen from 60 draws as one that visits more than one state.}
+  \label{fig:path}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig8_posterior_shrinkage.png}
+  \caption{\textbf{Conjugate update.} Left: posterior variance of log caseload at a coefficient of variation of 0.32, the Nigerian prior. The map decreases at every step, including from the prior at precision 0. Right: predictive density of caseload when the signal is 25 percent above a prior mean of 1{,}000. Precision 2 is a modest shift. Precision 40 concentrates the density on the signal. The vertical line is the point mass under perfect observation.}
+  \label{fig:posterior}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig10_ev_versus_stochastic.png}
+  \caption{\textbf{Average-year share and coverage at the optimum.} Left: the stochastic optimum against the share chosen on the average year. South Sudan's optimal bar is absent because that share is zero. The grey bar at 0.375 is the plan that produces its value of the stochastic solution. Nigeria and Haiti are the large disagreements. Right: mean ration coverage at the optimum. The dashed line is the chance-constraint threshold of 0.50. Yemen clears it with the lowest coverage of the five.}
+  \label{fig:ev}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig11_four_metrics.png}
+  \caption{\textbf{Four gaps in the risk-adjusted objective.} Diversification is zero in South Sudan because the optimum is a corner, and about 4 cents in Haiti. The information gap dominates in Nigeria. In the Philippines the information gap exceeds the value of the stochastic solution. The half-share penalty dominates in South Sudan, Haiti and the Philippines.}
+  \label{fig:metrics}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig12_loss_and_cvar.png}
+  \caption{\textbf{Level and upper tail of the loss at the optimal share.} \(\CVaR_{0.90}\) lies about 6 to 13 dollars per child above the mean. Yemen is highest on both. The Philippines is lowest on both. These are levels. Figure~\ref{fig:metrics} is the value of changing the plan.}
+  \label{fig:levels}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\textwidth]{fig2_regime_switching_map.png}
+  \caption{\textbf{Yemen anchor: share against disruption and risk aversion.} Each cell is a fresh 160-path search on a 9-point grid. Reading across a row, the share falls as the RUTF disruption probability rises. Risk aversion does not reverse the gradient. The pure-tail row (\(\beta=1\)) is uneven. That row averages a short upper tail and was left unsmoothed.}
+  \label{fig:switch}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig9_budget_tau_heatmap.png}
+  \caption{\textbf{Nigeria: mean loss by grant scale and signal precision.} The rolling rule is anchored at the optimal share 0.3125. One hundred and sixty paths. Every row darkens from left to right: precision lowers loss at every grant scale. The lowest cell on this grid is the baseline scale 1.35 at precision 40 (83.2 dollars per child), not the largest grant (84.0 at scale 2). A looser grant is spent. Once additional courses buy few additional recoveries, expenditure per child rises.}
+  \label{fig:budget}
+\end{figure}
+
+\end{document}

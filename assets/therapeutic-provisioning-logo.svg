@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1720" height="520" viewBox="0 0 1720 520" role="img" aria-labelledby="title desc">
+  <title id="title">TherapeuticProvisioning</title>
+  <desc id="desc">A sealed therapeutic-food sachet and an open fortified-blend sack standing on one shared budget, under an early-warning arc.</desc>
+  <rect width="1720" height="520" fill="#F6F1E6"/>
+  <circle cx="260" cy="260" r="198" fill="#13766E"/>
+  <circle cx="260" cy="260" r="176" fill="none" stroke="#F6F1E6" stroke-opacity="0.28" stroke-width="3"/>
+  <!-- early-warning arc -->
+  <path d="M168 132 Q260 86 352 132" fill="none" stroke="#DAA340" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="206" cy="112" r="6" fill="#DAA340"/>
+  <circle cx="260" cy="96" r="6.5" fill="#DAA340"/>
+  <circle cx="314" cy="112" r="6" fill="#DAA340"/>
+  <!-- RUTF sachet -->
+  <rect x="142" y="168" width="92" height="176" rx="14" fill="#FFF9ED"/>
+  <path d="M142 182 H234 V196 H142 Z" fill="#C16E4C"/>
+  <path d="M142 168 H234 V184 Q234 168 220 168 H156 Q142 168 142 184 Z" fill="#C16E4C"/>
+  <rect x="162" y="214" width="52" height="7" rx="3.5" fill="#E6D5C6"/>
+  <rect x="162" y="230" width="52" height="7" rx="3.5" fill="#E6D5C6"/>
+  <rect x="162" y="246" width="36" height="7" rx="3.5" fill="#E6D5C6"/>
+  <!-- CSB+ sack -->
+  <path d="M272 206 Q318 164 366 206 L388 322 Q318 356 250 322 Z" fill="#FFF9ED"/>
+  <path d="M286 198 Q318 176 350 198" fill="none" stroke="#FFF9ED" stroke-width="16" stroke-linecap="round"/>
+  <rect x="308" y="178" width="20" height="18" rx="5" fill="#DAA340"/>
+  <circle cx="292" cy="268" r="6" fill="#DAA340"/>
+  <circle cx="318" cy="286" r="5" fill="#DAA340"/>
+  <circle cx="344" cy="270" r="6" fill="#DAA340"/>
+  <circle cx="308" cy="308" r="4.5" fill="#DAA340"/>
+  <circle cx="338" cy="306" r="4.5" fill="#DAA340"/>
+  <!-- one budget -->
+  <rect x="136" y="366" width="258" height="14" rx="7" fill="#DAA340"/>
+  <text x="575" y="228" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="700" font-size="92" fill="#9A5338" letter-spacing="-1.5">Therapeutic</text>
+  <text x="575" y="326" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="700" font-size="92" fill="#13766E" letter-spacing="-1.5">Provisioning</text>
+  <text x="580" y="392" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="32" fill="#6B645B">One budget for RUTF and CSB+ under famine risk</text>
+</svg>

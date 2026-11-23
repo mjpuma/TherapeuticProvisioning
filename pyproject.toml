@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "therapeutic-provisioning"
+version = "1.0.0"
+description = "Stochastic procurement of RUTF and CSB+ under one famine budget, with the value of early warning."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "Michael J. Puma"}]
+keywords = [
+    "stochastic programming",
+    "value of information",
+    "severe acute malnutrition",
+    "early warning systems",
+    "cost-effectiveness",
+]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "pandas>=2.1",
+    "matplotlib>=3.8",
+    "seaborn>=0.13",
+    "pytest>=7.4",
+]
+
+[tool.setuptools.packages.find]
+include = ["src*", "experiments*", "plotting*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q -p no:pep8"
+filterwarnings = ["error"]
