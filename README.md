@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/therapeutic-provisioning-mark.svg" alt="TherapeuticProvisioning: a sealed RUTF sachet and an open CSB+ sack on one budget, under an early-warning arc" width="720"></p>
+<p align="center"><img src="assets/therapeutic-provisioning-logo-new.png" alt="TherapeuticProvisioning: a sealed RUTF sachet and an open CSB+ sack on one budget, under an early-warning arc" width="720"></p>
 
 # TherapeuticProvisioning
 
