@@ -8,7 +8,7 @@ How to read the verdicts:
 - **Not tested**: the atlas has nothing that bears on it. Most prices, efficacies and caseload variances fall here; the atlas records decisions, not costs or outcomes.
 - **Tension**: the atlas records something the setting does not allow for, or points the other way.
 
-The atlas passages were checked against their sources on 3 December 2026 for Haiti and the Philippines and on 4 December for South Sudan and Yemen; those for Northeast Nigeria are not yet checked line by line.
+The atlas passages were checked against their sources on 3 December 2026 for Haiti and the Philippines and on 4 December for the other cases.
 
 One caution applies throughout. Each atlas case is a single emergency, while each setting describes a typical year in a setting. A single case can show that something happens; it cannot show how often.
 
@@ -79,4 +79,4 @@ None of these has been made. Each would change the locked study.
 
 ## A possible sixth setting
 
-The Dry Corridor of Guatemala and Honduras (atlas case, 2025 to 2026) is the only atlas case where a pre-agreed trigger bought nutrition supplies before the shock: Honduras's anticipatory action framework set US$400,000 for screening, therapeutic food and complementary food, approved on 5 March 2026 on seasonal forecasts (CDC-DR26-05). That is close to the model's rolling rule with a forecast signal, and could serve as a setting where the warning is already wired to the order.
+The Dry Corridor of Guatemala and Honduras (atlas case, 2025 to 2026) is the only atlas case where a pre-agreed trigger bought nutrition supplies before the shock: Honduras's anticipatory action framework set US$400,000 for screening, therapeutic food and complementary food, activated on 5 March 2026 on seasonal forecasts (CDC-DR26-05). That is close to the model's rolling rule with a forecast signal, and could serve as a setting where the warning is already wired to the order.
