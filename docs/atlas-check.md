@@ -8,6 +8,8 @@ How to read the verdicts:
 - **Not tested**: the atlas has nothing that bears on it. Most prices, efficacies and caseload variances fall here; the atlas records decisions, not costs or outcomes.
 - **Tension**: the atlas records something the setting does not allow for, or points the other way.
 
+The atlas passages were checked against their sources on 3 December 2026 for Haiti and the Philippines and on 4 December for South Sudan and Yemen; those for Northeast Nigeria are not yet checked line by line.
+
 One caution applies throughout. Each atlas case is a single emergency, while each setting describes a typical year in a setting. A single case can show that something happens; it cannot show how often.
 
 ## Northeast Nigeria (atlas case: Maiduguri flood, September 2024)
@@ -46,7 +48,7 @@ One caution applies throughout. Each atlas case is a single emergency, while eac
 | --- | --- | --- |
 | Floods in months 5 to 9 | The 2024 floods grew from 472,000 people affected on 29 August to 1.4 million on 31 October (SSD-I05, SSD-I08); UNICEF expected peak flooding in November and December | Tension: in 2024 the flood months ran later than May to September |
 | Long RUTF lead (3.0 months) and high RUTF disruption (0.28) | WFP's audit says 40% of the required food stock had not reached pre-positioning sites by June (SSD-FL24-01); its own brief says 72% of target was in place | Supported for food; RUTF itself not recorded |
-| Airlift premium 1.85 | WFP doubled airdrops in 2024 because food was not in the country in time, adding US$30 million, and appealed for US$404 million to pre-position by road before the 2025 rains (SSD-FL24-12) | Supported in direction; the premium is not tested |
+| Airlift premium 1.85 | WFP says it doubled airdrop deliveries in the 2024 lean season because food was not in the country in time, adding US$30 million (news release, 1 November 2024; its audit puts the cost at US$30.5 million for 12,500 tonnes), and appealed for US$404 million to pre-position by road before the 2025 rains (SSD-FL24-12) | Supported in direction; the premium is not tested |
 | CSB+ spoilage in floods (0.06) and water penalty (0.12) | Cholera declared in Renk on 28 October (SSD-I07); CERF-funded projects switched supplies to cholera kits | Water penalty supported; spoilage not tested |
 | One pooled grant | The US$10 million CERF flood allocation (with US$5 million from the country fund) funded health, reproductive health, water and sanitation and shelter, and **no nutrition project** (SSD-FL24-07) | Tension: in practice the money for a flood may not reach nutrition at all |
 

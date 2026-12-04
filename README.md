@@ -4,6 +4,8 @@
 
 **Research status: In development. Unpublished.** The code and scenario results are exploratory research outputs, not validated operational guidance for clinical care or humanitarian procurement.
 
+> **To revisit: proposed model changes.** A check of the country settings against the Response Choice Atlas (December 2026) found seven places where real decisions point away from the model, among them stock lost in place during floods, an airlift that is itself closed during a blockade, and Haiti's locally made RUTF. None has been applied, so the locked study and the paper's tables are unchanged. The list, with the atlas evidence for each item, is at the end of [`docs/atlas-check.md`](docs/atlas-check.md#proposed-changes-for-the-authors-to-decide); decide on it before the next locked run.
+
 How much ready-to-use therapeutic food (RUTF) to buy, and how much fortified blend (CSB+), when both come out of one famine-year budget.
 
 RUTF needs no household water and recovers about 85 percent of children on the severe protocol. CSB+ costs about a third as much and recovers fewer children when water or fuel is missing. Money spent pre-positioning RUTF cannot buy CSB+ later, and cannot sit as cash for an airlift. Floods, blockades and the lean season move caseload, prices, delays and pipeline losses in the same months. An early-warning signal updates a log-normal caseload prior by exact normal–normal conjugacy. The code reports four numbers, in dollars per child: the value of planning against the distribution of years rather than the average year, the value of a mixed purchase, the value of the warning, and the cost of a donor rule that freezes the mix at half RUTF.
