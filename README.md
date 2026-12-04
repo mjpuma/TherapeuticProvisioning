@@ -8,7 +8,7 @@ How much ready-to-use therapeutic food (RUTF) to buy, and how much fortified ble
 
 RUTF needs no household water and recovers about 85 percent of children on the severe protocol. CSB+ costs about a third as much and recovers fewer children when water or fuel is missing. Money spent pre-positioning RUTF cannot buy CSB+ later, and cannot sit as cash for an airlift. Floods, blockades and the lean season move caseload, prices, delays and pipeline losses in the same months. An early-warning signal updates a log-normal caseload prior by exact normal–normal conjugacy. The code reports four numbers, in dollars per child: the value of planning against the distribution of years rather than the average year, the value of a mixed purchase, the value of the warning, and the cost of a donor rule that freezes the mix at half RUTF.
 
-The five settings are South Sudan, Yemen, Northeast Nigeria, Haiti and the Philippines (BARMM). They share a donor allocation per child and a common clinical baseline. They differ in the constraint that binds: inland airlift, household water, local RUTF manufacture, theft, or a typhoon lead time short enough to act on. Catalogue moments follow Watkins and Mock (May 2025), recorded in `SPEC.md`. The tables below use 200 scenarios, a 17-point grid on the RUTF share, and seed `20250520`.
+The five settings are South Sudan, Yemen, Northeast Nigeria, Haiti and the Philippines (BARMM). Each also appears as a case in the [Response Choice Atlas](https://mjpuma.github.io/response-choice-atlas/), and [`docs/atlas-check.md`](docs/atlas-check.md) checks the settings against it. They share a donor allocation per child and a common clinical baseline. They differ in the constraint that binds: inland airlift, household water, local RUTF manufacture, theft, or a typhoon lead time short enough to act on. Catalogue moments follow Watkins and Mock (May 2025), recorded in `SPEC.md`. The tables below use 200 scenarios, a 17-point grid on the RUTF share, and seed `20250520`.
 
 ## Install
 
@@ -150,6 +150,29 @@ On a Yemen calibration the optimal share falls as the probability of an RUTF pip
 
 Northeast Nigeria's loss distributions cross. Neither pure plan first-order dominates the other. The mix lies to the left through most of the distribution and second-order dominates pure RUTF. Haiti's coverage–loss curves, static earmarked against rolling pooled, occupy the same region and cross. Pooling does not win at every share. The earmarking number above is the cost of being held at one half.
 
+## How this connects to REW and the Response Choice Atlas
+
+TherapeuticProvisioning is one of the decision models in Rethinking Early Warning (REW), an exploratory effort to start early warning from the decisions organizations actually make. REW is organized as a five-node cycle: consult partners on how they decide, configure, monitor, assemble the evidence for a human decision, and learn from each decision. This model belongs to the decision step (node 4): it shows what a warning is worth for one recurring nutrition decision, how much RUTF to buy against CSB+, and what a donor rule costs.
+
+The [Response Choice Atlas](https://github.com/mjpuma/response-choice-atlas) ([map](https://mjpuma.github.io/response-choice-atlas/)) is the empirical companion. It catalogs decisions in real emergencies from public documents, with the passage behind each one, including all five settings used here: Northeast Nigeria (Maiduguri flood, 2024), Haiti (2024), the Philippines (Fung-wong, 2025), South Sudan (floods, 2024) and Yemen (blockade, 2017). [`docs/atlas-check.md`](docs/atlas-check.md) compares each country setting with what the atlas records, and lists proposed changes for the authors to decide. None has been applied: the tables above are the locked study.
+
+Both repositories are exploratory research outputs, not operational guidance.
+
+### Shared terms
+
+The two repositories use the same words for the same things.
+
+| Term | Meaning here |
+| --- | --- |
+| RUTF | Ready-to-use therapeutic food, for severe acute malnutrition (the severe protocol). Needs no water or cooking. |
+| CSB+ | Corn-soya blend plus (Super Cereal), a fortified blended food. Needs clean water and cooking fuel. The atlas also records other specialized nutritious foods (SQ-LNS, locally made blends such as Tom Brown). |
+| SAM, MAM | Severe and moderate acute malnutrition. |
+| SC, OTP, TSFP | Stabilization centre (inpatient), outpatient therapeutic programme, targeted supplementary feeding programme: the sites where RUTF and blended foods are given. |
+| Pre-positioning | Buying and moving stock before the shock. In this model, the regular pipeline. |
+| Emergency purchase or airlift | Buying after the shock at a premium. In this model, the recourse order. |
+| Trigger | A pre-agreed threshold that releases money or action. In the atlas, a decision driver; here, an early-warning signal of precision τ. |
+| Earmarking | A donor rule that fixes the split between commodities. |
+
 ## Repository
 
 ```text
@@ -168,6 +191,7 @@ figures/                      300 dpi figures
 tests/                        Dominance, conjugacy, budget, country optima
 assets/                       Logo
 SPEC.md                       Calibration specification
+docs/atlas-check.md           Country settings checked against the Response Choice Atlas
 ```
 
 ## Tests
