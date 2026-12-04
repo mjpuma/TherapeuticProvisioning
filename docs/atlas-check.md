@@ -75,7 +75,7 @@ None of these has been made. Each would change the locked study.
 4. **Water penalty by regime.** Raise the water penalty in flood months where cholera follows floods (Northeast Nigeria, South Sudan).
 5. **South Sudan flood months.** Check months 5 to 9 against several flood years; 2024 peaked from September to December.
 6. **Philippines lead time.** Test RUTF lead at 1.2 months in typhoon months, and either move the setting to Luzon or say that the atlas case is outside BARMM.
-7. **A supply-disruption signal.** The atlas suggests that, in blockades, a signal about the pipeline (ships held, ports closed, stocks left) matters more than a caseload signal. The model's warning is about caseload only.
+7. **A supply-disruption signal.** The atlas suggests that, in blockades, a signal about the pipeline (ships held, ports closed, stocks left) matters more than a caseload signal. The model's warning is about caseload only. A candidate data source is IMF PortWatch, which gives daily port calls and trade estimates from AIS vessel data since 2019, plus transits through chokepoints such as Bab el-Mandeb; the atlas maps now link to the PortWatch page for each port.
 
 ## A possible sixth setting
 
